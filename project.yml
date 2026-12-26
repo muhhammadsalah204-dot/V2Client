@@ -1,0 +1,30 @@
+name: V2Client
+options:
+  bundleIdPrefix: com.v2client
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  V2Client:
+    type: application
+    platform: iOS
+    sources:
+      - path: V2Client
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.v2client.app
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGNING_ALLOWED: NO
+    dependencies:
+      - target: PacketTunnel
+
+  PacketTunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PacketTunnel
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.v2client.app.PacketTunnel
+        CODE_SIGNING_ALLOWED: NO
